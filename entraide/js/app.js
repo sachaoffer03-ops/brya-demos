@@ -66,7 +66,7 @@ const curH=()=>HELP.find(h=>h.id===(S.cur&&S.cur.h))||HELP[0];
 
 /* ================= NAV ================= */
 function go(s){S.stack.push(s);render()}
-function back(){if(S.stack.length>1){S.stack.pop();render()}else goHome()}
+function back(){const b=document.querySelector('#ov .bsheet');if(b){dropSheet(b);return}if(S.stack.length>1){S.stack.pop();render()}else goHome()}
 function reset(s){S.stack=[s];render()}
 function goHome(){S.inApp=false;closeOv();render()}
 function openApp(){S.inApp=true;if(!S.stack.length)S.stack=['splash'];render()}
@@ -138,7 +138,7 @@ V.cat=()=>{const c=S.draft.cat,G=[...new Set(P.filter(p=>p.cat===c).map(p=>p.g))
  <div class="chips px" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px"><button class="chip ${g?'':'on'}" data-grp="">Tout</button>${G.map(x=>`<button class="chip ${g===x?'on':''}" data-grp="${x}">${x}</button>`).join('')}</div>
  <div class="bd" style="padding:0 8px">${(g?[g]:G).map(x=>`<h3 class="h3" style="margin:12px 10px 2px">${x}</h3>${L.filter(p=>p.g===x).map(prow).join('')}`).join('')}
  <button class="row" style="margin:12px 10px;width:auto" data-act="freeReq"><span class="ic">${ico('plus')}</span><span class="k"><span class="t">Autre besoin en ${CN(c).toLowerCase()}</span><small>Décrivez-le et proposez votre prix</small></span>${ico('chev','chev')}</button><div class="sp2"></div></div>`}};
-V.details=()=>{const d=S.draft,pr=PP(d.pid),fx=PX(pr),p=PRICE(),M=[CPH[d.cat],'img/aidant.jpg'];if(!fx)d.pm='libre';return{h:sp()+nav(d.free?'Nouvelle demande':pr.n)+`<div class="bd px">
+V.details=()=>{const d=S.draft,pr=PP(d.pid),fx=PX(pr),p=PRICE(),M=[CPH[d.cat]];if(!fx)d.pm='libre';return{h:sp()+nav(d.free?'Nouvelle demande':pr.n)+`<div class="bd px">
  <h3 class="h3">Photo ou courte vidéo</h3><p class="m sm" style="margin:2px 0 10px">L'aidant les voit avant d'accepter.</p>
  <div class="media"><button class="mt ${d.vid?'sel':''}" data-act="vid"><img src="${M[0]}" alt=""><span class="pl" data-act="playVid">${I('<path d="M8 5v14l11-7z" fill="#fff" stroke="none"/>')}</span><span class="du">0:12</span>${d.vid?'<span class="ck">✓</span>':''}</button>
  ${M.map((m,i)=>`<button class="mt ${d.ph.includes(i)?'sel':''}" data-ph="${i}"><img src="${m}" alt="">${d.ph.includes(i)?'<span class="ck">✓</span>':''}</button>`).join('')}<button class="mt add" data-act="addPh">${ico('cam')}</button></div>
@@ -393,3 +393,12 @@ function act(a){switch(a){
  case 'dFinish':{const n=NET(45);S.gains=Math.round((S.gains+n)*100)/100;S.week[6]=Math.round((S.week[6]+n)*100)/100;S.hist.unshift(['Fixer 3 étagères','Aujourd\'hui',n,'brico']);S.dstep='';S.online=true;reset('dhome')}break;
  case 'payout':toast(fe(S.gains)+' virés · arrivée sous 30 min');S.gains=0;render();break;
 }}
+
+/* Fermer les feuilles du bas : toucher le fond assombri ou glisser vers le bas */
+function dropSheet(sh){if(!sh)return closeOv();sh.style.transition='transform .22s ease';sh.style.transform='translateY(110%)';const s=sh.closest('.scrim');if(s){s.style.transition='background .22s';s.style.background='transparent'}setTimeout(closeOv,220)}
+$('#ov').addEventListener('click',e=>{const s=e.target;if(s.classList&&s.classList.contains('scrim')&&s.querySelector('.bsheet'))dropSheet(s.querySelector('.bsheet'))});
+(()=>{let y0=null,sh=null;const O=$('#ov');
+ O.addEventListener('pointerdown',e=>{const b=e.target.closest('.bsheet');if(!b||e.target.closest('button,input,textarea'))return;sh=b;y0=e.clientY;b.style.transition='none';b.setPointerCapture&&b.setPointerCapture(e.pointerId)});
+ O.addEventListener('pointermove',e=>{if(y0===null)return;const d=Math.max(0,(e.clientY-y0)/(window.__sc||1));sh.style.transform=`translateY(${d}px)`});
+ const up=e=>{if(y0===null)return;const d=(e.clientY-y0);y0=null;if(d>60)dropSheet(sh);else{sh.style.transition='transform .2s';sh.style.transform=''}};
+ O.addEventListener('pointerup',up);O.addEventListener('pointercancel',up)})();
