@@ -159,13 +159,13 @@ button.row:active{background:var(--l2)}
 .splash .w i{color:#1fbf6a;font-style:normal}
 @keyframes fz{from{opacity:0;transform:scale(.92)}}
 .hero{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
-.hero img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}.hero::after{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(#0008,#0000)}.hero .wm{z-index:1}
 .hero .wm{position:absolute;left:20px;top:20px;color:#fff;font:800 26px "Inter Tight",Inter,sans-serif;letter-spacing:-.8px}
 .hero .wm i{color:#1fbf6a;font-style:normal}
 .dots{display:flex;gap:6px}.dots i{width:6px;height:6px;border-radius:3px;background:#ccc;transition:.2s}.dots .on{width:20px;background:#000}
 .role{display:flex;gap:14px;align-items:center;border:2px solid var(--ln);border-radius:12px;padding:14px;background:#fff;text-align:left;width:100%;color:#000;font:inherit}
 .role.sel{border-color:#000}
-.role img{width:72px;height:60px;object-fit:contain;mix-blend-mode:multiply}
+.role img{width:64px;height:64px;flex:none;border-radius:12px;object-fit:cover;object-position:50% 30%}
 /* system dialogs */
 .scrim{position:absolute;inset:0;background:#0007;display:grid;align-items:end;animation:fi .2s;z-index:20}
 .scrim.c{align-items:center;padding:30px}
@@ -225,3 +225,14 @@ input[type=range]{width:100%;accent-color:#000}
 .thumb{width:100%;height:120px;border-radius:12px;overflow:hidden;position:relative;background:#eee}
 .thumb img{width:100%;height:100%;object-fit:cover}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sbox{flex:1;display:flex;align-items:center;gap:10px;background:var(--l2);border:0;border-radius:12px;padding:0 14px;height:46px;font:inherit;color:#000;text-align:left}
+.sbox svg{width:19px;height:19px;flex:none}
+.sbox input{flex:1;border:0;background:none;font:500 16px Inter,sans-serif;outline:none;color:#000;min-width:0}
+.ib{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;color:#000;flex:none;padding:0}
+.ib svg{width:22px;height:22px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--l2);border-radius:20px;padding:6px 12px;font-size:13px;font-weight:600}
+.pill svg{width:14px;height:14px}
+.chips .chip{white-space:nowrap;flex:none}
+.chips::-webkit-scrollbar{display:none}
+.opt .p small{display:block}
+.av.ini{display:inline-grid;place-items:center;background:#e9e2d6;color:#5a4a33;font:700 15px Inter,sans-serif}
