@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celesthetique, démo du nouveau site</title>
+<meta name="claude:search" content="Démo de site pour un institut de dermo-esthétique : accueil photo, prestations illustrées, réservation en ligne en quatre étapes avec empreinte bancaire et consentement signé, puis un espace de gestion avec agenda de la semaine, fiches clientes, comptabilité et consentements archivés. Charte noir, or et nacre.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121010);--pearl:light-dark(#f6f2ec,#1c1817);--ink:light-dark(#171311,#f5efe8);--mute:light-dark(#6d635c,#b8ada4);--gold:#b08a4a;--goldd:light-dark(#8c6a32,#d4b06e);--noir:#141110;--red:#b3122e;--line:light-dark(#e9e1d7,#2f2926);--card:light-dark(#fff,#1a1615)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+img{display:block;max-width:100%}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+button,.btn{font:600 15px Manrope,sans-serif;border:0;border-radius:999px;padding:13px 24px;min-height:46px;cursor:pointer;background:var(--gold);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.o,button.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.tag{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:#000;color:#fff;font-size:13px}
+.demo .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding-block:7px}
+.demo nav{display:flex;gap:4px;flex-wrap:wrap}
+.demo a{color:#ddd;text-decoration:none;padding:7px 14px;border-radius:999px;min-height:34px;display:inline-flex;align-items:center}
+.demo a.on{background:var(--gold);color:#fff}
+</style>
+<div class="demo"><div class="w"><span>Démo BRYA Studio · prototype</span>
+<nav id="tabs"><a href="#site">Le site</a><a href="#reserver">La réservation</a><a href="#gestion">Votre espace de gestion</a></nav></div></div>
+
+<!-- ================= SITE ================= -->
+<section class="view" id="v-site">
+<style>
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .w{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:52px;height:52px}
+.brand b{font:600 24px "Cormorant Garamond",serif;display:block;line-height:1}.brand small{font-size:11px;color:var(--mute)}
+header.top nav{display:flex;gap:22px}header.top nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+@media(max-width:900px){header.top nav{display:none}}
+.hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;color:#fff;background:#1a1412}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0a09e6 0%,#0d0a0999 45%,#0d0a0910 80%)}
+.hero .w{position:relative;z-index:1;width:100%;padding-block:64px}
+.hero h1{font-size:clamp(44px,7vw,84px);max-width:11ch;font-weight:500}
+.hero h1 em{color:#e2c48c;font-style:italic}
+.hero p{font-size:18px;max-width:32em;color:#eadfd2;margin:18px 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.badges{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;font-size:14px;color:#eadfd2}
+.badges b{display:block;font:700 26px/1.2 Manrope,system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums;color:#fff;letter-spacing:-.3px}
+</style>
+<header class="top"><div class="w"><a class="brand" href="#site"><img src="img/logo.png" alt="Logo Celesthetique"><span><b>CelEsthétique</b><small>DermoArtist · Halanzy</small></span></a>
+<nav><a href="#prestations">Prestations</a><a href="#visage">Soins visage</a><a href="#celine">L'institut</a><a href="#avis">Avis</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="#reserver">Réserver</a></div></header>
+
+<div class="hero"><img src="img/salle.jpg" alt="Cabine de soin lumineuse" fetchpriority="high">
+<div class="w"><h1>La beauté sur mesure, <em>en toute confiance</em></h1>
+<p>Maquillage permanent, laser diode, soins visage coréens et plasma froid. Chaque protocole est adapté à votre peau, avec un suivi avant et après.</p>
+<div class="cta"><a class="btn" href="#reserver">Prendre rendez-vous</a><a class="btn o" href="#prestations">Découvrir les soins</a></div>
+<div class="badges"><div><b>5,0 ★</b>avis Google</div><div><b>-50 %</b>laser dès 3 zones</div><div><b>24 h/24</b>réservation en ligne</div></div>
+</div></div>
+
+<style>
+.sec{padding-block:80px}.sec h2{font-size:clamp(36px,4.6vw,56px);font-weight:500}.lead{color:var(--mute);max-width:40em;margin:12px 0 36px;font-size:17px}
+.svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.svc{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s}
+.svc:hover{transform:translateY(-4px)}
+.svc img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.svc div{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.svc h3{font-size:26px}.svc p{margin:0;color:var(--mute);font-size:14.5px;flex:1}
+.svc .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}
+.svc .row span{font-weight:700}.svc .row small{color:var(--mute);font-weight:500}
+.svc button{padding:9px 18px;min-height:40px;font-size:14px}
+</style>
+<div class="sec" id="prestations"><div class="w">
+<h2>Nos prestations</h2><p class="lead">Chaque soin se réserve en direct, au créneau près. Fini les messages pour trouver une date.</p>
+<div class="svcs" id="svcGrid"></div>
+<p class="tag" style="margin-top:16px">Tarifs et durées d'exemple, à remplacer par les vôtres.</p>
+</div></div>
+
+<style>
+.split{background:var(--pearl)}
+.split .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.split img{border-radius:24px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.prot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0 28px}
+.prot span{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600;font-size:14.5px}
+@media(max-width:820px){.split .w{grid-template-columns:1fr;gap:28px}}
+</style>
+<div class="sec split" id="visage"><div class="w">
+<img src="img/soin.jpg" alt="Soin visage coréen" loading="lazy">
+<div><h2>Soins visage coréens</h2><p class="lead" style="margin-bottom:0">Un diagnostic de peau, puis le protocole qui lui correspond.</p>
+<div class="prot"><span>Aquapeel</span><span>Microneedling</span><span>Carboxythérapie</span><span>Skin Perfect Duo</span><span>Soin Torriden</span><span>Plasma froid russe</span></div>
+<a class="btn" href="#reserver">Réserver un diagnostic</a></div>
+</div></div>
+
+<style>
+.ba{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:center}
+.ba img{border-radius:24px;width:100%;aspect-ratio:1;object-fit:cover}
+.steps{display:grid;gap:18px;margin-top:26px}
+.step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px}
+.step b{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);color:var(--goldd);display:grid;place-items:center;font:600 22px "Cormorant Garamond",serif}
+.step p{margin:2px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:820px){.ba{grid-template-columns:1fr;gap:28px}}
+</style>
+<div class="sec"><div class="w ba">
+<div><h2>Maquillage permanent, résultat naturel</h2><p class="lead">Sourcils poil à poil, eyeliner, lèvres. Avant chaque séance, votre consentement et votre questionnaire santé sont remplis en ligne.</p>
+<div class="steps">
+<div class="step"><b>1</b><div><strong>Vous réservez</strong><p>Créneau en temps réel, empreinte bancaire pour sécuriser le rendez-vous.</p></div></div>
+<div class="step"><b>2</b><div><strong>Vous signez en ligne</strong><p>Consentement éclairé et contre-indications, depuis votre téléphone.</p></div></div>
+<div class="step"><b>3</b><div><strong>Vous êtes accompagnée</strong><p>Rappel la veille, consignes après soin, retouche planifiée.</p></div></div>
+</div></div>
+<img src="img/browlift.jpg" alt="Sourcils avant, pendant et après" loading="lazy">
+</div></div>
+
+<style>
+.about{background:var(--noir);color:#efe6dc}
+.about .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.about img{border-radius:24px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.about h2{color:#fff}.about .lead{color:#c9bcae}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.gal img{aspect-ratio:1;border-radius:16px}
+@media(max-width:820px){.about .w{grid-template-columns:1fr;gap:28px}}
+</style>
+<div class="sec about" id="celine"><div class="w">
+<img src="img/celine.jpg" alt="Céline devant l'institut Celesthetique" loading="lazy">
+<div><h2>Céline, DermoArtist</h2><p class="lead">Formée en continu aux dernières techniques, Céline adapte chaque soin à votre peau et vous accompagne du premier rendez-vous jusqu'à la retouche. Un petit havre de paix au cœur de Halanzy.</p>
+<div class="gal"><img src="img/institut.jpg" alt="Salon de l'institut" loading="lazy"><img src="img/cabine.jpg" alt="Cabine de soin" loading="lazy"></div></div>
+</div></div>
+
+<style>
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.rv{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
+.rv .s{color:var(--gold);letter-spacing:2px}.rv p{color:var(--mute);margin:8px 0 0;font-size:15px}
+</style>
+<div class="sec" id="avis"><div class="w">
+<h2>Ce qu'en disent vos clientes</h2><p class="lead">Vos avis Google s'affichent ici automatiquement, sans rien recopier.</p>
+<div class="rev"><div class="rv"><div class="s">★★★★★</div><p>Emplacement de l'avis Google n°1</p></div><div class="rv"><div class="s">★★★★★</div><p>Emplacement de l'avis Google n°2</p></div><div class="rv"><div class="s">★★★★★</div><p>Emplacement de l'avis Google n°3</p></div></div>
+</div></div>
+
+<style>
+footer{background:var(--noir);color:#c9bcae}footer .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;padding-block:56px}
+footer h3{color:#fff;font-size:26px;margin-bottom:10px}footer p{margin:0;font-size:15px}
+footer .cta{background:var(--gold);color:#fff;border-radius:20px;padding:22px}
+</style>
+<footer id="contact"><div class="w">
+<div><h3>CelEsthétique</h3><p>8 Grand-Place<br>6792 Halanzy, Belgique<br>+32 488 68 89 74</p></div>
+<div><h3>Horaires</h3><p>Lundi à jeudi : 10h – 20h<br>Vendredi : 9h – 15h<br>Samedi et dimanche : fermé</p></div>
+<div class="cta"><h3>Un créneau ?</h3><p style="color:#fff;margin-bottom:14px">Réservez en ligne en moins d'une minute.</p><a class="btn" style="background:#fff;color:var(--noir)" href="#reserver">Réserver</a></div>
+</div></footer>
+</section>
+
+<!-- ================= RESERVATION ================= -->
+<section class="view" id="v-reserver">
+<style>
+.bk{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;padding-block:36px;align-items:start}
+.bk h1{font-size:clamp(36px,4.6vw,52px);font-weight:500}
+.prog{display:flex;gap:8px;margin:18px 0 22px}.prog div{flex:1}.prog i{display:block;height:4px;border-radius:4px;background:var(--line)}.prog .on i{background:var(--gold)}.prog small{font-size:12px;color:var(--mute)}
+.panel{background:var(--card);border-radius:22px;padding:26px;border:1px solid var(--line)}
+.panel h2{font-size:30px;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.opt{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:10px;text-align:left;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;font-weight:600;min-height:56px;border-radius:16px}
+.opt img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.opt small{display:block;font-weight:500;color:var(--mute)}
+.opt.sel,.chip.sel{border-color:var(--gold);box-shadow:0 0 0 3px #b08a4a33}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px;min-height:46px;font-weight:600}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}.days .chip{flex:none;min-width:92px}
+.days .chip small{display:block;font-weight:500;color:var(--mute)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.slots .chip.off{opacity:.35;text-decoration:line-through;pointer-events:none}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:14px}
+input[type=text],input[type=email],input[type=tel]{width:100%;font:16px Manrope;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cardf{border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:15px}
+.cardf b{color:var(--ink);letter-spacing:1px}
+.note{background:var(--pearl);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:10px 0;font-size:15px}.chk input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--gold)}
+canvas{width:100%;height:150px;border:1.5px dashed var(--line);border-radius:12px;background:var(--bg);touch-action:none}
+.recap{position:sticky;top:20px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.recap img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.recap div{padding:18px 20px}.recap h3{font-size:26px}.recap dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px}.recap dt{color:var(--mute)}.recap dd{margin:0;font-weight:600;text-align:right}
+.ok{text-align:center;padding:12px 0}.ok .big{width:72px;height:72px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:34px;margin:0 auto 14px}
+@media(max-width:900px){.bk{grid-template-columns:1fr}.recap{position:static}}
+</style>
+<div class="w bk">
+<div><p class="tag"><a href="#site" style="color:inherit">← Retour au site</a></p>
+<h1>Prendre rendez-vous</h1>
+<div class="prog" id="prog"></div>
+<div class="panel" id="bkPanel"></div>
+<p class="tag" style="margin-top:12px">Démo : aucun paiement réel. En production, l'empreinte passe par Stripe.</p></div>
+<aside class="recap" id="recap"></aside>
+</div>
+</section>
+
+<!-- ================= GESTION ================= -->
+<section class="view" id="v-gestion">
+<style>
+.adm{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:88vh;background:light-dark(#f7f4f0,#0f0d0c)}
+.side{background:var(--noir);color:#bfb2a5;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.side .brand{color:#fff;padding:0 8px 18px}.side .brand img{width:44px;height:44px}.side .brand small{color:#a3968a}
+.side button{background:none;color:inherit;justify-content:flex-start;border-radius:12px;font-weight:600;padding:11px 14px}
+.side button.on{background:#ffffff14;color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
+.main{padding:28px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.mh h1{font-size:clamp(30px,3.6vw,42px);font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.kpi span{color:var(--mute);font-size:13.5px}.kpi b{display:block;font:600 38px "Cormorant Garamond",serif;margin-top:2px}.kpi em{font-style:normal;font-size:13px;color:#2e8a5c;font-weight:700}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.box h2{font-size:26px;margin-bottom:14px}
+.week{display:grid;grid-template-columns:52px repeat(5,minmax(110px,1fr));min-width:640px}
+.week .h{font-size:13px;font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}
+.week .t{font-size:12px;color:var(--mute);padding:4px 6px;height:56px;border-top:1px solid var(--line)}
+.week .c{border-top:1px solid var(--line);border-left:1px solid var(--line);height:56px;position:relative}
+.ev{position:absolute;inset:3px;border-radius:10px;padding:5px 8px;font-size:12px;line-height:1.3;color:#3a2a12;background:#f1e3c8;border-left:3px solid var(--gold);overflow:hidden}
+.ev.r{background:#f6d6dc;border-color:var(--red);color:#4a1420}.ev.b{background:#e4e7f3;border-color:#5466a8;color:#1d2650}
+.ev b{display:block}
+.scroll{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.bars{display:grid;gap:12px}.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 74px;gap:12px;align-items:center;font-size:14px}
+.bar div{height:10px;border-radius:6px;background:var(--line)}.bar div i{display:block;height:100%;border-radius:6px;background:var(--gold)}.bar b{text-align:right}
+.list{display:grid;gap:10px}.li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center}
+.av{width:40px;height:40px;border-radius:50%;background:var(--pearl);display:grid;place-items:center;font-weight:700;color:var(--goldd)}
+.li small{display:block;color:var(--mute)}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#2e8a5c1f;color:light-dark(#1f6e48,#82d3a9);white-space:nowrap}.pill.w{background:#b3122e1a;color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600;font-size:13px}
+.save{background:var(--noir);color:#efe6dc;border-radius:18px;padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:end}
+.save span{font-size:13.5px;color:#b9ab9c}.save b{font:600 38px "Cormorant Garamond",serif;display:block;color:#fff}.save .g b{color:#e2c48c}
+@media(max-width:900px){.adm{grid-template-columns:1fr}.side{flex-direction:row;flex-wrap:wrap}.side .brand{width:100%;padding-bottom:6px}.main{padding:18px}.grid2{grid-template-columns:1fr}.bar{grid-template-columns:110px minmax(0,1fr) 64px}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+</style>
+<div class="adm">
+<aside class="side" id="side"></aside>
+<div class="main" id="admMain"></div>
+</div>
+<p class="tag w" style="padding-block:10px">Données fictives de démonstration.</p>
+</section>
+
+<style>
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--noir);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}.toast.on{opacity:1}
+</style>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const SVC=[
+ {id:'sourcils',n:'Micropigmentation sourcils',d:'Poil à poil ou ombré, retouche incluse.',p:290,t:'2 h 30',img:'sourcils.jpg',consent:true},
+ {id:'levres',n:'Micropigmentation lèvres',d:'Contour et couleur, effet bonne mine durable.',p:320,t:'2 h 30',img:'levres.jpg',consent:true},
+ {id:'coreen',n:'Soin visage coréen',d:'Diagnostic et protocole K-beauty sur mesure.',p:85,t:'1 h 15',img:'soin.jpg',consent:false},
+ {id:'browlift',n:'Browlift',d:'Sourcils disciplinés et volume naturel.',p:55,t:'45 min',img:'browlift.jpg',consent:false},
+ {id:'laser',n:'Épilation laser diode',d:'Définitive, toutes zones. -50 % dès 3 zones.',p:49,t:'30 min',img:'cire.jpg',consent:true,from:true},
+ {id:'lash',n:'Lashlift coréen',d:'Courbure durable environ 6 semaines.',p:60,t:'1 h',img:'cils.jpg',consent:false},
+ {id:'plasma',n:'Plasma froid russe',d:'Cicatrices, vergetures, taches, rajeunissement.',p:90,t:'45 min',img:'visage.jpg',consent:true,from:true},
+ {id:'ongles',n:'Onglerie mains et pieds',d:'Pose, remplissage, semi-permanent.',p:35,t:'1 h',img:'ongles.jpg',consent:false,from:true}
+];
+const eur=(s)=>(s.from?'dès ':'')+s.p+' €';
+$('#svcGrid').innerHTML=SVC.map(s=>`<article class="svc"><img src="img/${s.img}" alt="${s.n}" loading="lazy"><div><h3>${s.n}</h3><p>${s.d}</p><div class="row"><span>${eur(s)} <small>· ${s.t}</small></span><button data-book="${s.id}">Réserver</button></div></div></article>`).join('');
+
+/* ---------- réservation ---------- */
+const st={step:0,svc:null,day:0,slot:null,signed:false};
+const days=[];{let d=new Date();while(days.length<8){d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);if(d.getDay()>0&&d.getDay()<6)days.push(d)}}
+const fd=d=>d.toLocaleDateString('fr-BE',{weekday:'short'}),fn=d=>d.toLocaleDateString('fr-BE',{day:'numeric',month:'short'}),fl=d=>d.toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'});
+const slotsFor=i=>{const fri=days[i].getDay()===5;return(fri?['9:00','10:00','11:30','13:00','14:00']:['10:00','11:00','12:30','14:00','15:00','16:30','17:30','18:30','19:00']).map((t,k)=>[t,(k*7+i*3)%5===0])};
+const LAB=['Prestation','Créneau','Coordonnées','Consentement'];
+function render(){
+ const s=SVC.find(x=>x.id===st.svc);
+ $('#prog').innerHTML=LAB.map((l,k)=>`<div class="${k<=st.step?'on':''}"><i></i><small>${l}</small></div>`).join('');
+ $('#recap').innerHTML=s?`<img src="img/${s.img}" alt=""><div><h3>${s.n}</h3><dl><dt>Durée</dt><dd>${s.t}</dd><dt>Prix</dt><dd>${eur(s)}</dd>${st.slot?`<dt>Date</dt><dd>${fl(days[st.day])}</dd><dt>Heure</dt><dd>${st.slot}</dd>`:''}<dt>Lieu</dt><dd>Halanzy</dd><dt>À payer maintenant</dt><dd>0 €</dd></dl></div>`:`<img src="img/institut.jpg" alt=""><div><h3>CelEsthétique</h3><p class="tag" style="font-size:14px">Choisissez une prestation pour voir le récapitulatif.</p></div>`;
+ const P=$('#bkPanel');
+ if(st.step===0)P.innerHTML=`<h2>Quelle prestation ?</h2><div class="opts">${SVC.map(x=>`<button class="opt${st.svc===x.id?' sel':''}" data-svc="${x.id}"><img src="img/${x.img}" alt=""><span>${x.n}<small>${eur(x)} · ${x.t}</small></span></button>`).join('')}</div><div class="nav"><span></span><button data-next ${st.svc?'':'disabled style="opacity:.4"'}>Choisir un créneau →</button></div>`;
+ if(st.step===1)P.innerHTML=`<h2>Quand venez-vous ?</h2><div class="days">${days.map((d,i)=>`<button class="chip${st.day===i?' sel':''}" data-day="${i}">${fd(d)}<small>${fn(d)}</small></button>`).join('')}</div><div class="slots">${slotsFor(st.day).map(([t,off])=>`<button class="chip${st.slot===t?' sel':''}${off?' off':''}" data-slot="${t}">${t}</button>`).join('')}</div><div class="nav"><button class="o" data-back>← Retour</button><button data-next ${st.slot?'':'disabled style="opacity:.4"'}>Continuer →</button></div>`;
+ if(st.step===2)P.innerHTML=`<h2>Vos coordonnées</h2><label for="fn">Nom et prénom</label><input id="fn" type="text" autocomplete="name" placeholder="Marie Dupont">
+ <div class="two"><div><label for="fm">E-mail</label><input id="fm" type="email" placeholder="marie@email.be"></div><div><label for="ft">Téléphone</label><input id="ft" type="tel" placeholder="+32 …"></div></div>
+ <label>Empreinte bancaire</label><div class="cardf"><span>💳 Carte via Stripe</span><b>•••• •••• •••• 4242</b></div>
+ <div class="note">Rien n'est débité aujourd'hui. Des frais s'appliquent uniquement en cas d'absence non prévenue 24 h avant, selon les conditions de l'institut.</div>
+ <div class="nav"><button class="o" data-back>← Retour</button><button data-next>${s.consent?'Consentement →':'Confirmer le rendez-vous'}</button></div>`;
+ if(st.step===3&&s.consent&&!st.signed){P.innerHTML=`<h2>Consentement éclairé</h2><p class="tag" style="font-size:15px;margin:0 0 6px">Rempli une fois avant ${s.n.toLowerCase()}. Le document signé est archivé dans votre dossier.</p>
+ <label class="chk"><input type="checkbox" id="c1"> Je ne suis pas enceinte ni allaitante.</label>
+ <label class="chk"><input type="checkbox" id="c2"> Je ne prends pas d'anticoagulant et n'ai pas de maladie de peau active sur la zone.</label>
+ <label class="chk"><input type="checkbox" id="c3"> J'ai lu le déroulé du soin, ses risques et les consignes après la séance.</label>
+ <label>Signature</label><canvas id="sig"></canvas>
+ <div class="nav"><button class="o" data-back>← Retour</button><button data-sign>Signer et confirmer</button></div>`;pad()}
+ if(st.step===3&&(!s.consent||st.signed))P.innerHTML=`<div class="ok"><div class="big">✓</div><h2>Rendez-vous confirmé</h2><p class="tag" style="font-size:15px">${fl(days[st.day])} à ${st.slot}. Confirmation envoyée par e-mail, rappel la veille par SMS${s.consent?', consentement signé et archivé':''}.</p>
+ <div class="nav" style="justify-content:center"><button class="o" data-reset>Nouvelle réservation</button><a class="btn" href="#gestion">Voir côté Céline →</a></div></div>`;
+}
+function pad(){const c=$('#sig');c.width=c.clientWidth;c.height=c.clientHeight;const x=c.getContext('2d');x.lineWidth=2.2;x.lineCap='round';x.strokeStyle=getComputedStyle(document.body).color;let d=false;
+ const p=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ c.onpointerdown=e=>{d=true;x.beginPath();x.moveTo(...p(e));c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(d){x.lineTo(...p(e));x.stroke();c.dataset.ink=1}};c.onpointerup=()=>d=false}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+
+/* ---------- gestion ---------- */
+const TABS=[['jour','Tableau de bord'],['agenda','Agenda'],['clientes','Clientes'],['compta','Comptabilité'],['consent','Consentements']];
+const W=[[0,1,2,'Sourcils poil à poil','Sophie L.','g'],[0,4,1,'Laser 3 zones','Julie M.','r'],[1,0,1,'Soin coréen','Laura B.','b'],[1,3,2,'Lèvres','Inès K.','g'],[2,2,1,'Lashlift','Emma D.','b'],[2,5,1,'Plasma froid','Nadia R.','r'],[3,1,1,'Browlift','Chloé P.','b'],[3,6,2,'Retouche sourcils','Sarah T.','g'],[4,0,1,'Laser aisselles','Léa V.','r'],[4,2,1,'Onglerie','Manon F.','b']];
+const H=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];
+const CA=[['Maquillage permanent',2930],['Laser diode',1980],['Soins visage',1360],['Plasma froid',720],['Cils et sourcils',610],['Onglerie',340]];
+const CL=[['Sophie L.','Sourcils poil à poil','Aujourd\'hui',4,1],['Julie M.','Laser 3 zones','Aujourd\'hui',6,1],['Laura B.','Soin coréen','Demain',2,1],['Inès K.','Lèvres','Demain',1,0],['Emma D.','Lashlift','Mer.',3,1],['Nadia R.','Plasma froid','Mer.',2,1]];
+let adm='jour';
+const side=()=>`<a class="brand" href="#site"><img src="img/logo.png" alt=""><span><b>CelEsthétique</b><small>Espace de gestion</small></span></a>`+TABS.map(([k,l])=>`<button data-tab="${k}" class="${adm===k?'on':''}">${l}</button>`).join('');
+const week=()=>{const g=Array.from({length:H.length},()=>Array(5).fill(null));W.forEach(e=>{if(e[1]<H.length)g[e[1]][e[0]]=e});
+ return `<div class="scroll"><div class="week"><div class="h"></div>${days.slice(0,5).map(d=>`<div class="h">${fd(d)} ${fn(d)}</div>`).join('')}${H.map((h,r)=>`<div class="t">${h}</div>${g[r].map(e=>`<div class="c">${e?`<div class="ev ${e[5]==='r'?'r':e[5]==='b'?'b':''}" style="bottom:${3-56*(e[2]-1)}px;z-index:1"><b>${e[3]}</b>${e[4]}</div>`:''}</div>`).join('')}`).join('')}</div></div>`};
+function renderAdm(){
+ $('#side').innerHTML=side();const M=$('#admMain');const tot=CA.reduce((a,b)=>a+b[1],0),mx=Math.max(...CA.map(c=>c[1]));
+ const head=(t,s)=>`<div class="mh"><div><h1>${t}</h1>${s?`<div class="tag" style="font-size:14px">${s}</div>`:''}</div><a class="btn" href="#reserver">+ Rendez-vous</a></div>`;
+ if(adm==='jour')M.innerHTML=head('Bonjour Céline','2 rendez-vous aujourd\'hui · 1 consentement en attente')+`
+ <div class="kpis"><div class="kpi"><span>Chiffre de décembre</span><b>${tot.toLocaleString('fr-BE')} €</b><em>+18 % vs novembre</em></div><div class="kpi"><span>Rendez-vous ce mois</span><b>64</b><em>+9</em></div><div class="kpi"><span>Absences non prévenues</span><b>0</b><em>empreinte bancaire</em></div><div class="kpi"><span>Nouvelles clientes</span><b>17</b><em>dont 11 en ligne</em></div></div>
+ <div class="grid2"><div class="box"><h2>Cette semaine</h2>${week()}</div>
+ <div class="box"><h2>Prochaines clientes</h2><div class="list">${CL.slice(0,5).map(c=>`<div class="li"><div class="av">${c[0][0]}</div><div><strong>${c[0]}</strong><small>${c[1]} · ${c[2]}</small></div><span class="pill ${c[4]?'':'w'}">${c[4]?'Confirmé':'À signer'}</span></div>`).join('')}</div></div></div>`;
+ if(adm==='agenda')M.innerHTML=head('Agenda','Les réservations en ligne arrivent directement ici')+`<div class="box">${week()}</div>`;
+ if(adm==='clientes')M.innerHTML=head('Clientes',CL.length+' fiches · historique, photos avant/après et notes')+`<div class="box"><table class="stack"><thead><tr><th>Cliente</th><th>Dernier soin</th><th>Prochain RDV</th><th>Visites</th><th>Consentement</th></tr></thead><tbody>${CL.map(c=>`<tr><td><strong>${c[0]}</strong></td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td><td><span class="pill ${c[4]?'':'w'}">${c[4]?'Signé':'En attente'}</span></td></tr>`).join('')}</tbody></table></div>`;
+ if(adm==='compta')M.innerHTML=head('Comptabilité','Décembre · encaissements par catégorie')+`
+ <div class="grid2"><div class="box"><h2>${tot.toLocaleString('fr-BE')} € encaissés</h2><div class="bars">${CA.map(c=>`<div class="bar"><span>${c[0]}</span><div><i style="width:${c[1]/mx*100}%"></i></div><b>${c[1].toLocaleString('fr-BE')} €</b></div>`).join('')}</div></div>
+ <div class="box"><h2>Rapport pour le comptable</h2><p class="tag" style="font-size:14.5px;margin:0 0 16px">Encaissements, remboursements et frais d'absence, par jour et par moyen de paiement.</p><button data-exp>Exporter Excel</button> <button class="o" data-exp>Exporter PDF</button></div></div>
+ <div class="save"><div><span>Vos abonnements actuels</span><b>≈ 207 €/mois</b></div><div><span>Sur un an</span><b>≈ 2 480 €</b></div><div class="g"><span>Votre outil, à vous</span><b>1 500 €</b></div></div>
+ <p class="tag">Base : 87 €/mois d'agenda en ligne + 120 €/mois d'empreinte bancaire. Hors frais Stripe par transaction et hébergement.</p>`;
+ if(adm==='consent')M.innerHTML=head('Consentements','Signés en ligne, archivés en PDF dans chaque fiche')+`<div class="box"><table class="stack"><thead><tr><th>Cliente</th><th>Soin</th><th>Signé le</th><th>Document</th></tr></thead><tbody>${[['Sophie L.','Sourcils poil à poil','14/12'],['Julie M.','Laser diode','15/12'],['Nadia R.','Plasma froid','17/12'],['Inès K.','Lèvres','En attente']].map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[2]==='En attente'?'<span class="pill w">Relance envoyée</span>':'<span class="pill">PDF archivé</span>'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.book){st.svc=t.dataset.book;st.step=1;st.slot=null;st.signed=false;location.hash='reserver';render();return}
+ if(t.dataset.svc){st.svc=t.dataset.svc;render()}
+ if(t.dataset.day){st.day=+t.dataset.day;st.slot=null;render()}
+ if(t.dataset.slot){st.slot=t.dataset.slot;render()}
+ if('back' in t.dataset){st.step=Math.max(0,st.step-1);st.signed=false;render()}
+ if('next' in t.dataset){st.step++;render();scrollTo({top:0})}
+ if('sign' in t.dataset){if(!['c1','c2','c3'].every(i=>$('#'+i).checked)){toast('Cochez les trois points avant de signer');return}if(!$('#sig').dataset.ink){toast('Ajoutez votre signature');return}st.signed=true;render()}
+ if('reset' in t.dataset){Object.assign(st,{step:0,svc:null,day:0,slot:null,signed:false});render()}
+ if(t.dataset.tab){adm=t.dataset.tab;renderAdm()}
+ if('exp' in t.dataset)toast('Rapport de décembre généré (démo)');
+});
+function route(){const h=(location.hash||'#site').slice(1);const v=['reserver','gestion'].includes(h)?h:'site';
+ document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+ document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+ if(v==='site'&&h!=='site'&&document.getElementById(h))document.getElementById(h).scrollIntoView();else scrollTo(0,0);
+ if(v==='reserver')render();if(v==='gestion')renderAdm()}
+addEventListener('hashchange',route);route();render();renderAdm();
+}
+</script>
+</body>
+</html>
