@@ -236,3 +236,10 @@ input[type=range]{width:100%;accent-color:#000}
 .chips::-webkit-scrollbar{display:none}
 .opt .p small{display:block}
 .av.ini{display:inline-grid;place-items:center;background:#e9e2d6;color:#5a4a33;font:700 15px Inter,sans-serif}
+.days{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px}.days::-webkit-scrollbar{display:none}
+.days button{flex:none;width:62px;border:1px solid var(--ln);background:#fff;border-radius:12px;padding:8px 0;display:grid;gap:1px;color:#000;font:inherit}
+.days button small{font-size:11.5px;color:var(--m)}.days button b{font-size:19px}
+.days .on{background:#000;color:#fff;border-color:#000}.days .on small{color:#fffb}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots button{border:1px solid var(--ln);background:#fff;border-radius:10px;height:42px;font:600 14px Inter,sans-serif;color:#000}
+.slots .on{background:#000;color:#fff;border-color:#000}.slots button:disabled{color:#bbb;background:#f6f6f6;text-decoration:line-through}

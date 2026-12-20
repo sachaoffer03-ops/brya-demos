@@ -42,12 +42,16 @@ const P=[
 const PP=id=>P.find(p=>p.id===id)||P[0];
 const PX=p=>p.k?Math.round(S.cfg.forf[p.cat]*p.k):0;
 const DESC={b1:'Fixer 3 étagères au mur du salon, chevilles fournies.',b2:'TV 55 pouces, mur en placo, support déjà acheté.',b4:'Armoire 2 portes en kit, notice fournie.',d1:'Canapé 3 places à monter au 3e étage, sans ascenseur.',m1:'Appartement de 50 m², 2 chambres.',j1:'Jardin d\'environ 200 m², tondeuse sur place.'};
+const DAYS=[['Aujourd\'hui','20 déc.'],['Demain','21 déc.'],['Mar.','22 déc.'],['Mer.','23 déc.'],['Jeu.','24 déc.'],['Sam.','26 déc.'],['Dim.','27 déc.']];
+const SLOTS=['08:00 – 10:00','10:00 – 12:00','12:00 – 14:00','14:00 – 16:00','16:00 – 18:00','18:00 – 20:00'];
+const PLAN=()=>S.draft.when==='plan';
+const WHENT=(short)=>PLAN()?(S.draft.day<2?DAYS[S.draft.day][0]:DAYS[S.draft.day][0]+' '+DAYS[S.draft.day][1])+(short?' · '+SLOTS[S.draft.slot].slice(0,5):' · '+SLOTS[S.draft.slot]):'Maintenant';
 const NORM=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const POP=['b1','b4','d1','m1','j1'];
 const POS=[[64,38],[26,30],[76,70]];
 
 const fresh=()=>({inApp:false,stack:[],onb:0,role:'dem',name:'Sarah',last:'Martin',mail:'sarah.martin@email.fr',tel:'6 12 34 56 78',otp:['','','',''],
- draft:{pid:'b1',cat:'brico',pm:'forfait',price:40,other:false,desc:'Fixer 3 étagères au mur du salon, chevilles fournies.',addr:'12 rue des Lilas, Lyon 3e',vid:true,ph:[0]},
+ draft:{when:'now',day:1,slot:3,pid:'b1',cat:'brico',pm:'forfait',price:40,other:false,desc:'Fixer 3 étagères au mur du salon, chevilles fournies.',addr:'12 rue des Lilas, Lyon 3e',vid:true,ph:[0]},
  cfg:{com:15,delay:30,tries:3,radius:5,forf:{brico:45,dem:90,jar:35,menage:40,course:15,info:30}},
  attempts:[],cur:null,prop:0,phase:0,left:30,t0:0,eta:6,ms:'route',wt:0,stars:5,cmp:['Ponctuel','Soigné'],tip:2,
  reqs:[{id:1,t:'Monter une armoire',cat:'brico',price:45,h:'k',st:'done',d:'Hier · 16:20',rate:5,tip:2},{id:2,t:'Tondre la pelouse',cat:'jar',price:35,h:'y',st:'done',d:'12 déc. · 10:05',rate:5,tip:0},{id:3,t:'Porter un canapé',cat:'dem',price:90,h:'y',st:'done',d:'2 déc. · 14:30',rate:4,tip:5}],
@@ -114,7 +118,7 @@ V.home=()=>({tab:'home',h:mapL(`<div class="me" style="left:47%;top:52%"></div>$
  <div style="display:flex;justify-content:space-between;align-items:baseline"><h3 class="h3">Suggestions</h3><button class="lk" style="padding:0;min-height:0" data-tab="services">Tout voir</button></div>
  <div class="tiles">${CATS.slice(0,4).map(c=>`<button class="tile" data-newcat="${c[0]}"><img src="${C3(c[0])}" alt="">${c[1]==='Déménagement'?'Déménag.':c[1]}${c[0]==='brico'?'<span class="pr">Promo</span>':''}</button>`).join('')}</div>
  <div>${[['12 rue des Lilas','Lyon 3e · Domicile','home'],['Atelier Sarah','45 cours Gambetta, Lyon 7e','pin']].map(r=>`<button class="row" data-go="find"><span class="ic">${ico(r[2])}</span><span class="k"><span class="t">${r[0]}</span><small>${r[1]}</small></span></button>`).join('')}</div>
- ${S.cur&&S.reqs.find(r=>r.id===S.cur.id&&r.st==='on')?`<button class="bnr" data-act="openCur"><span style="flex:1"><b>Mission en cours</b><span>${S.cur.h?curH().n+(S.ms==='route'?' arrive dans '+S.eta+' min':' est sur place'):'Recherche d\'un aidant…'}</span></span>${ico('chev')}</button>`:
+ ${S.cur&&S.reqs.find(r=>r.id===S.cur.id&&r.st==='on')?`<button class="bnr" data-act="openCur"><span style="flex:1"><b>${S.cur.plan&&!S.cur.started?'Mission programmée':'Mission en cours'}</b><span>${S.cur.plan&&!S.cur.started?S.cur.when+(S.cur.h?' · '+curH().n:''):S.cur.h?curH().n+(S.ms==='route'?' arrive dans '+S.eta+' min':' est sur place'):'Recherche d\'un aidant…'}</span></span>${ico('chev')}</button>`:
  `<button class="bnr" data-act="swap"><span style="flex:1"><b>Gagnez de l'argent en aidant</b><span>Devenez aidant et choisissez vos missions autour de vous.</span></span><img src="img/aidant.jpg" alt=""></button>`}
  <div style="height:6px"></div></div>${tabbar('home')}</div>`});
 V.services=()=>({tab:'services',h:sp()+`<div class="bd px"><div class="sp"></div><h1 class="h1">Services</h1><div class="sp"></div><button class="where" style="background:var(--l2)" data-go="find">${ico('search')}<span>Rechercher parmi ${P.length} prestations</span></button><div class="sp2"></div><h3 class="h3">Catégories</h3><div class="sp"></div>
@@ -140,7 +144,10 @@ V.details=()=>{const d=S.draft,pr=PP(d.pid),fx=PX(pr),p=PRICE(),M=[CPH[d.cat],'i
  ${M.map((m,i)=>`<button class="mt ${d.ph.includes(i)?'sel':''}" data-ph="${i}"><img src="${m}" alt="">${d.ph.includes(i)?'<span class="ck">✓</span>':''}</button>`).join('')}<button class="mt add" data-act="addPh">${ico('cam')}</button></div>
  <div class="sp2"></div><label class="fld"><span>Décrivez votre besoin</span><textarea id="f_desc" rows="3">${esc(d.desc)}</textarea></label><div class="sp"></div>
  <label class="fld"><span>Adresse d'intervention</span><input id="f_addr" value="${esc(d.addr)}"></label><div class="sp"></div>
- <div class="row" style="border:0;padding:4px 0"><span class="ic">${ico('clock')}</span><span class="k"><span class="t">Maintenant</span><small>Un aidant part dès qu'il accepte</small></span></div>
+ <h3 class="h3">Quand ?</h3><div class="sp"></div><div class="segm"><button class="${PLAN()?'':'on'}" data-when="now">Maintenant</button><button class="${PLAN()?'on':''}" data-when="plan">Programmer</button></div>
+ ${PLAN()?`<div class="sp"></div><div class="days">${DAYS.map((x,i)=>`<button class="${d.day===i?'on':''}" data-day="${i}"><small>${x[0]}</small><b>${x[1].split(' ')[0]}</b><small>${x[1].split(' ')[1]}</small></button>`).join('')}</div><div class="sp"></div>
+ <div class="slots">${SLOTS.map((x,i)=>{const off=d.day===0&&i<4;return`<button class="${d.slot===i&&!off?'on':''}" ${off?'disabled':''} data-slot="${i}">${x}</button>`}).join('')}</div>
+ <p class="m xs" style="margin:8px 0 0">Seuls les aidants libres sur ce créneau reçoivent la demande. Modification ou annulation gratuite jusqu'à 24 h avant.</p>`:`<p class="m sm" style="margin:8px 0 0">Un aidant proche part dès qu'il accepte · ~${ETA[d.cat]} min</p>`}<div class="sp2"></div>
  <div class="sp"></div><h3 class="h3">Tarif</h3><div class="sp"></div>
  ${fx?`<div class="segm"><button class="${d.pm==='forfait'?'on':''}" data-pm="forfait">Forfait</button><button class="${d.pm==='libre'?'on':''}" data-pm="libre">Je propose mon prix</button></div><div class="sp"></div>`:`<p class="m sm" style="margin:-4px 0 10px">Pas de forfait pour cette demande : proposez votre prix, l'aidant accepte ou non.</p>`}
  ${d.pm==='forfait'?`<div class="card" style="display:flex;gap:12px;align-items:center"><img src="${C3(d.cat)}" style="width:54px;height:46px;object-fit:contain;mix-blend-mode:multiply" alt=""><span style="flex:1"><b>${pr.n}</b><br><span class="m sm">${pr.d}${pr.du?' · '+pr.du:''}</span></span><b style="font-size:18px">${fx} €</b></div>`
@@ -162,7 +169,7 @@ V.search=()=>{const h=HELP[S.prop],D=S.cfg.delay;
  <div style="display:flex;gap:14px;align-items:center">${avatar(h,56)}<span style="flex:1"><b style="font-size:17px">${h.n}</b><br><span class="sm">★ ${h.r} · ${h.m} missions</span><br><span class="tag g">${ico('check').replace('<svg','<svg width="11" height="11"')} Disponible</span> <span class="tag">${h.km} km · rayon ${h.rad} km</span></span>
  <div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" stroke="#eee" stroke-width="5" fill="none"/><circle id="rg" cx="32" cy="32" r="28" stroke="#000" stroke-width="5" fill="none" stroke-dasharray="176" style="stroke-dashoffset:${176*(1-S.left/D)};transition:stroke-dashoffset 1s linear"/></svg><b id="cd">${S.left}</b></div></div>
  <div class="gcard" style="padding:10px 12px"><div class="xs m b" style="margin-bottom:8px">DÉMO · SIMULER LA RÉPONSE DE ${h.n.split(' ')[0].toUpperCase()}</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><button class="btn sm" style="width:100%" data-act="accept">Accepte</button><button class="btn sec sm" style="width:100%" data-act="refuse">Refuse</button><button class="btn sec sm" style="width:100%" data-act="noresp">Sans réponse</button></div></div>`
- :`<h2 class="h2">Recherche d'un aidant…</h2><p class="m sm" style="margin:-6px 0 0">${HELP.length} aidants disponibles, qualifiés en ${CN(S.draft.cat).toLowerCase()}, dans leur rayon d'action</p>
+ :`<h2 class="h2">Recherche d'un aidant…</h2><p class="m sm" style="margin:-6px 0 0">${S.cur&&S.cur.plan?S.cur.when+' · ':''}${HELP.length} aidants disponibles, qualifiés en ${CN(S.draft.cat).toLowerCase()}, dans leur rayon d'action</p>
  <div style="display:flex">${HELP.map((x,i)=>`<img class="av" src="${x.img}" style="width:40px;height:40px;border:3px solid #fff;margin-left:${i?-10:0}px" alt="">`).join('')}</div>`}
  <div class="row" style="border:0;padding:0"><span class="ic">${ico('lock')}</span><span class="k"><span class="t">${fe(PRICE())} bloqués</span><small>Remboursés automatiquement si personne n'accepte</small></span></div>
  <button class="btn sec" data-act="cancelReq">Annuler la demande</button>${bsp(0)}</div></div>`}};
@@ -170,7 +177,17 @@ function miss(kind){clearT();const h=HELP[S.prop];S.attempts.push([h.id,kind==='
  if(S.prop+1>=Math.min(S.cfg.tries,HELP.length)){S.phase=2;const r=S.reqs.find(x=>x.id===S.cur.id);r.st='refund';toast('Aucun aidant · '+fe(PRICE())+' remboursés');render();return}
  toast(kind==='refuse'?h.n.split(' ')[0]+' a refusé · envoyée à '+HELP[S.prop+1].n.split(' ')[0]:'Pas de réponse de '+h.n.split(' ')[0]+' · envoyée à '+HELP[S.prop+1].n.split(' ')[0]);S.prop++;S.left=S.cfg.delay;S.t0=Date.now();S.phase=1;render()}
 function accept(){clearT();const h=HELP[S.prop];S.attempts.push([h.id,'Acceptée',Math.max(1,Math.round((Date.now()-S.t0)/1000))+' s']);S.cur.h=h.id;S.phase=0;S.eta=6;S.ms='route';S.reqs.find(r=>r.id===S.cur.id).h=h.id;
+ if(S.cur.plan){ov(`<button class="notif" style="top:${dev.sb}px" data-act="closeOv">${APPICON(38,9)}<span><b>${h.n} a accepté votre mission</b><br>${S.cur.when}</span></button>`);setTimeout(closeOv,3200);S.stack=['home','booked'];render();return}
  ov(`<button class="notif" style="top:${dev.sb}px" data-act="closeOv">${APPICON(38,9)}<span><b>${h.n} a accepté votre demande</b><br>Arrivée dans ${S.eta} min · code de fin 3814</span></button>`);setTimeout(closeOv,3200);S.stack=['home','trip'];render()}
+V.booked=()=>{const h=curH(),r=S.reqs.find(x=>x.id===S.cur.id);return{h:sp()+nav('',{x:1})+`<div class="bd px" style="display:flex;flex-direction:column;gap:14px">
+ <div class="okc"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></div><h1 class="h1" style="margin:0">Mission programmée</h1>
+ <div class="card"><div class="row" style="border:0;padding:0"><span class="ic">${ico('clock')}</span><span class="k"><span class="t">${S.cur.when}</span><small>${esc(r?r.t:'')} · ${esc(S.draft.addr)}</small></span></div></div>
+ <div class="card"><div class="row" style="border:0;padding:0"><img class="av" src="${h.img}" alt=""><span class="k"><span class="t">${h.n} ${STAR(1).replace('<svg','<svg width="13" height="13" style="vertical-align:-1px"')} ${h.r}</span><small>${h.m} missions · ${h.eq}</small></span><button class="ibtn" style="background:var(--l2);border-radius:50%" data-chat="k" aria-label="Message">${ico('chat')}</button></div></div>
+ <div class="gcard" style="display:flex;gap:12px;align-items:center"><span class="ic" style="background:#fff">${ico('lock')}</span><span class="sm"><b>${fe(r?r.price:PRICE())} bloqués</b><br><span class="m">Versés à ${h.n.split(' ')[0]} uniquement avec votre code de fin <b style="color:#000">3814</b>.</span></span></div>
+ <p class="m sm" style="margin:0">Rappel la veille et 1 h avant. Vous suivez l'arrivée de l'aidant en direct le jour J.</p>
+ <div class="sp"></div><button class="btn sec" data-a="toast:Ajouté à votre calendrier">Ajouter au calendrier</button>
+ <div style="display:flex;gap:10px"><button class="btn sec" style="flex:1" data-act="reslot">Modifier</button><button class="btn sec" style="flex:1;color:#d0312d" data-act="cancelPlan">Annuler</button></div>
+ <div class="card" style="padding:10px 12px;border-style:dashed"><div class="xs m b" style="margin-bottom:8px">DÉMO</div><button class="btn sm" style="width:100%" data-act="dayJ">Passer au jour J · l'aidant part</button></div><div class="sp2"></div></div>`}};
 V.trip=()=>{const h=curH(),f=S.ms==='route'?1-S.eta/6:1;
  if(S.ms==='route')every(()=>{if(tp()!=='trip')return;S.eta=Math.max(0,S.eta-1);if(S.eta===0){S.ms='onsite';clearT();ov(`<button class="notif" style="top:${dev.sb}px" data-act="closeOv">${APPICON(38,9)}<span><b>${h.n.split(' ')[0]} est arrivé</b><br>12 rue des Lilas · donnez-lui votre code à la fin</span></button>`);setTimeout(closeOv,3500)}render()},2400);
  if(S.ms==='work')every(()=>{S.wt++;const e=$('#wt');if(e)e.textContent=String(Math.floor(S.wt/60)).padStart(2,'0')+':'+String(S.wt%60).padStart(2,'0')},1000);
@@ -205,7 +222,7 @@ V.receipt=()=>{const r=S.reqs.find(x=>x.id===S.rid)||S.reqs[0],h=HELP.find(x=>x.
  <div class="row"><span class="ic sq" style="background:#000;color:#fff">${ico('card')}</span><span class="k"><span class="t">${os==='ios'?'Apple Pay':'Google Pay'}</span><small>${r.st==='done'?'Débité après votre code de fin':'Remboursé'}</small></span></div>
  <div class="sp"></div><button class="btn sec" data-act="receiptPdf">${ico('doc')} Télécharger le reçu</button><div class="sp"></div><button class="btn sec" data-act="problem">${ico('flag')} Signaler un problème</button><div class="sp2"></div></div>`+bsp(0)}};
 V.activity=()=>({tab:'activity',h:sp()+`<div class="bd px"><div class="sp"></div><h1 class="h1">Activité</h1><div class="sp"></div>
- ${S.reqs.filter(r=>r.st==='on').map(r=>`<button class="bnr" data-act="openCur"><span style="flex:1"><b>En cours · ${esc(r.t)}</b><span>${S.cur&&S.cur.h?curH().n:'Recherche d\'un aidant'}</span></span>${ico('chev')}</button><div class="sp"></div>`).join('')}
+ ${S.reqs.filter(r=>r.st==='on').map(r=>`<button class="bnr" data-act="openCur"><span style="flex:1"><b>${S.cur&&S.cur.plan&&!S.cur.started?'À venir':'En cours'} · ${esc(r.t)}</b><span>${S.cur&&S.cur.h?curH().n:'Recherche d\'un aidant'}</span></span>${ico('chev')}</button><div class="sp"></div>`).join('')}
  <h3 class="h3">Passées</h3>${S.reqs.filter(r=>r.st!=='on').map(r=>`<button class="row" data-req="${r.id}"><span class="ic sq" style="width:64px;height:54px;background:var(--l2)"><img src="${C3(r.cat)}" style="width:52px;height:44px;object-fit:contain;mix-blend-mode:multiply" alt=""></span><span class="k"><span class="t">${esc(r.t)}</span><small>${r.d}</small><small>${r.st==='done'?fe(r.price+(r.tip||0)):r.st==='refund'?'Remboursée':'Annulée'}</small></span>${ico('chev','chev')}</button>`).join('')}<div class="sp2"></div></div>`+tabbar('activity')});
 V.account=()=>{const aid=S.role==='aid';return{tab:'account',h:sp()+`<div class="bd px"><div class="sp"></div>
  <div style="display:flex;justify-content:space-between;align-items:center"><div><h1 class="h1">${aid?'Karim Benali':esc(S.name)+' '+esc(S.last)}</h1><span class="tag" style="margin-top:8px">★ ${aid?'4,92':'4,87'}</span></div><img class="av" src="${aid?'img/karim.jpg':'img/sarah.jpg'}" style="width:64px;height:64px" alt=""></div><div class="sp"></div>
@@ -306,6 +323,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-ph]
  if(d.role){S.role=d.role;render();return}
  if(d.newcat){S.draft.cat=d.newcat;S.grp='';go('cat');return}
  if(d.pid){const p=PP(d.pid);Object.assign(S.draft,{pid:p.id,cat:p.cat,free:false,pm:PX(p)?'forfait':'libre',price:PX(p)?S.draft.price:Math.round(S.cfg.forf[p.cat]*1.2),other:false,desc:DESC[p.id]||''});go('details');return}
+ if(d.when){S.draft.when=d.when;if(d.when==='plan'&&S.draft.day===0&&S.draft.slot<4)S.draft.slot=4;render();return}
+ if(d.day!==undefined){S.draft.day=+d.day;if(+d.day===0&&S.draft.slot<4)S.draft.slot=4;render();return}
+ if(d.slot!==undefined){S.draft.slot=+d.slot;render();return}
  if(d.grp!==undefined){S.grp=d.grp;render();return}
  if(d.cat){S.draft.cat=d.cat;render();return}
  if(d.ph!==undefined){const i=+d.ph,p=S.draft.ph;S.draft.ph=p.includes(i)?p.filter(x=>x!==i):[...p,i];render();return}
@@ -340,8 +360,8 @@ function act(a){switch(a){
   <p class="m xs" style="margin:0">Montant autorisé maintenant, débité uniquement après votre code de fin.</p><button class="paybtn" data-act="payGo">${os==='ios'?'Confirmer avec Face ID':'Continuer'}</button></div></div>`);break;
  case 'payGo':ov(`<div class="scrim c"><div style="background:#fff;border-radius:18px;padding:28px;text-align:center;width:210px;margin:0 auto" id="pp"><div class="spin"></div><div style="margin-top:14px;font-weight:600">Autorisation…</div></div></div>`);
   setTimeout(()=>{const p=$('#pp');if(p)p.innerHTML='<div class="okc" style="width:60px;height:60px"><svg viewBox="0 0 24 24" style="width:32px;height:32px"><path d="M5 12l5 5L19 7"/></svg></div><div style="margin-top:14px;font-weight:600">Paiement bloqué</div>'},1000);
-  setTimeout(()=>{closeOv();const id=Date.now();S.cur={id,h:null};S.prop=0;S.phase=0;S.attempts=[];S.wt=0;
-   S.reqs.unshift({id,t:S.draft.desc.split(/[,.]/)[0].slice(0,38)||CN(S.draft.cat),cat:S.draft.cat,price:PRICE(),h:null,st:'on',d:'Aujourd\'hui · 14:02',tip:0});S.stack=['home','search'];render()},1900);break;
+  setTimeout(()=>{closeOv();const id=Date.now();S.cur={id,h:null,plan:PLAN(),when:WHENT(),started:false};S.prop=0;S.phase=0;S.attempts=[];S.wt=0;
+   S.reqs.unshift({id,t:S.draft.desc.split(/[,.]/)[0].slice(0,38)||CN(S.draft.cat),cat:S.draft.cat,price:PRICE(),h:null,st:'on',d:PLAN()?WHENT(true):'Aujourd\'hui · 14:02',tip:0});S.stack=['home','search'];render()},1900);break;
  case 'accept':accept();break;case 'refuse':miss('refuse');break;
  case 'noresp':{clearT();let n=S.left;const t=setInterval(()=>{n=Math.max(0,n-3);S.left=n;const e=$('#cd');if(e)e.textContent=n;const r=$('#rg');if(r)r.style.strokeDashoffset=176*(1-n/S.cfg.delay);if(n<=0){clearInterval(t);if(tp()==='search')miss('noresp')}},60)}break;
  case 'retry':{const r=S.reqs.find(x=>x.id===S.cur.id);r.st='on';S.prop=0;S.phase=0;S.attempts=[];render()}break;
@@ -349,7 +369,10 @@ function act(a){switch(a){
  case 'cancelReq':{clearT();const r=S.reqs.find(x=>x.id===S.cur.id);r.st='cancel';S.cur=null;toast('Demande annulée · '+fe(r.price)+' remboursés');reset('home')}break;
  case 'cancelTrip':ov(`<div class="scrim"><div class="bsheet" style="padding-bottom:${dev.bot+18}px"><div class="hdl"></div><h2 class="h2">Annuler la mission ?</h2><p class="m" style="margin:0">${curH().n.split(' ')[0]} est déjà en route. Des frais d'annulation de 5,00 € peuvent s'appliquer, le reste vous est remboursé.</p><button class="btn" data-act="closeOv">Garder la mission</button><button class="btn sec" data-act="cancelTripGo">Annuler la mission</button></div></div>`);break;
  case 'cancelTripGo':{closeOv();clearT();const r=S.reqs.find(x=>x.id===S.cur.id);r.st='cancel';S.cur=null;toast('Mission annulée · '+fe(r.price-5)+' remboursés');reset('home')}break;
- case 'openCur':go(S.cur&&S.cur.h?'trip':'search');break;
+ case 'openCur':go(S.cur&&S.cur.h?(S.cur.plan&&!S.cur.started?'booked':'trip'):'search');break;
+ case 'dayJ':S.cur.started=true;S.eta=6;S.ms='route';{const h=curH();ov(`<button class="notif" style="top:${dev.sb}px" data-act="closeOv">${APPICON(38,9)}<span><b>C'est aujourd'hui</b><br>${h.n} est en route · arrivée dans 6 min</span></button>`);setTimeout(closeOv,3200)}S.stack=['home','trip'];render();break;
+ case 'reslot':{const c=S.cur;S.stack=['home','booked','details'];render();toast('Choisissez un nouveau créneau');}break;
+ case 'cancelPlan':{const r=S.reqs.find(x=>x.id===S.cur.id);if(r)r.st='cancel';S.cur=null;S.stack=['home'];render();toast('Mission annulée · '+fe(r?r.price:0)+' remboursés')}break;
  case 'skipEta':S.eta=1;render();break;case 'startWork':S.ms='work';S.wt=0;render();break;
  case 'call':toast('Appel via un numéro relais masqué');break;
  case 'pinDone':clearT();S.stack=['rate'];render();break;
