@@ -292,7 +292,7 @@ V.dpref=()=>({h:sp()+nav('Préférences de mission')+`<div class="bd px">
 function render(){
  clearT();const v=$('#view');
  if(!S.inApp){renderLauncher(v);return}
- const name=tp(),r=V[name]();
+ const name=tp(),r=V[name]();if(window.__trk&&name!==window.__last){window.__last=name;__trk((S.role==='aid'?'aidant':'client'),name)}
  statusBar(r.light);$('#gest').className='gest'+(r.light?' light':'');
  v.innerHTML=r.h;v.style.background=name==='splash'?'#000':'#fff';
  if(r.after)r.after();
